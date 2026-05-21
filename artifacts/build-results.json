@@ -1,0 +1,34 @@
+{
+    "targets": [
+        {
+            "name": "glibc",
+            "build_command": "implementations/glibc/Dockerfile",
+            "exit_code": 0,
+            "duration_ms": 2842,
+            "binary_size_bytes": 2692464,
+            "image_size_bytes": 112461594,
+            "stdout_excerpt": "--> 352ba72dcb15\n[1/2] STEP 4/4: RUN cargo build --release --jobs=8\n--> Using cache b9c19be83cb5ea259bb9b4756aad79e089df36f29d1af74bc54937deb125e3fb\n--> b9c19be83cb5\n[2/2] STEP 1/5: FROM debian:bookworm-slim\n[2/2] STEP 2/5: RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*\n--> Using cache 690d59b2ffda1a9a4d6aab3d08e6440826784afe5bdd98897dfb1ac13ae8ffba\n--> 690d59b2ffda\n[2/2] STEP 3/5: COPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench\n--> Using cache 91220cbf6d77d723f4e5c85e22b30e33c6a38feca901932d6b94c0eb2b427394\n--> 91220cbf6d77\n[2/2] STEP 4/5: EXPOSE 8080\n--> Using cache 21078338e3c91891783706b5143011bde4fe2986e5adb2a610c7b8281ffe29b4\n--> 21078338e3c9\n[2/2] STEP 5/5: CMD [\"/app/rust-container-bench\"]\n--> Using cache 51c6a83f1462dd9e691a1541259dd7737365e6dab85078795f1f7e543e2675ba\n[2/2] COMMIT rust-bench-glibc\n--> 51c6a83f1462\nSuccessfully tagged localhost/rust-bench-glibc:latest\n51c6a83f1462dd9e691a1541259dd7737365e6dab85078795f1f7e543e2675ba",
+            "errors": []
+        },
+        {
+            "name": "alpine",
+            "build_command": "implementations/alpine/Dockerfile",
+            "exit_code": 0,
+            "duration_ms": 3004,
+            "binary_size_bytes": 2626384,
+            "image_size_bytes": 12628017,
+            "stdout_excerpt": "--> 5fe3c16b15b8\n[1/2] STEP 5/5: RUN cargo build --release --jobs=8\n--> Using cache 979dcb3a7323a7581ebb8e1450a087c6c08d020bb52c4bdbf8b48512b54065d9\n--> 979dcb3a7323\n[2/2] STEP 1/5: FROM alpine:3.20\n[2/2] STEP 2/5: RUN apk add --no-cache ca-certificates\n--> Using cache 4acbfb92f2a3c296c93f6a72fb515fee6498fe40bb9e400f45fd213c2162ca82\n--> 4acbfb92f2a3\n[2/2] STEP 3/5: COPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench\n--> Using cache e7d994fe92b9bf17b7168251e6e180c7798d22d4c83cccd455b18f5f9afaec34\n--> e7d994fe92b9\n[2/2] STEP 4/5: EXPOSE 8080\n--> Using cache 708fd3eec768ecfdd7ab2dac86e4c372fbbb8dca33821ce20aaae92873f8fa40\n--> 708fd3eec768\n[2/2] STEP 5/5: CMD [\"/app/rust-container-bench\"]\n--> Using cache dda7c9df4c8302f5d3c9fd5c83686445afdd7b7067625059bade3e839de69143\n[2/2] COMMIT rust-bench-alpine\n--> dda7c9df4c83\nSuccessfully tagged localhost/rust-bench-alpine:latest\ndda7c9df4c8302f5d3c9fd5c83686445afdd7b7067625059bade3e839de69143",
+            "errors": []
+        },
+        {
+            "name": "distroless-jemalloc",
+            "build_command": "implementations/distroless-jemalloc/Dockerfile",
+            "exit_code": 0,
+            "duration_ms": 2865,
+            "binary_size_bytes": 2955112,
+            "image_size_bytes": 38522902,
+            "stdout_excerpt": "--> a9dad2ae4806\n[1/2] STEP 3/4: COPY common/ .\n--> Using cache 352ba72dcb15e7e0e6d47b08aae459935a69b1f75bc48a37f881919ad6814777\n--> 352ba72dcb15\n[1/2] STEP 4/4: RUN cargo build --release --features jemalloc --jobs=8\n--> Using cache 8cc05cd1995176ecdc0899b0f3eda7720f2e881c509e93757d72fffaa952fd81\n--> 8cc05cd19951\n[2/2] STEP 1/4: FROM gcr.io/distroless/cc-debian12\n[2/2] STEP 2/4: COPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench\n--> Using cache 4f5fbfb5045c1c2b62b44bac9f021d6ab2f200aa3b988ab075ef4ecec24fb4df\n--> 4f5fbfb5045c\n[2/2] STEP 3/4: EXPOSE 8080\n--> Using cache 9f9d3b2430ccaf2c942c553ebde3b9cc0769e7d2b1ee5f7a080d6d9480616989\n--> 9f9d3b2430cc\n[2/2] STEP 4/4: CMD [\"/app/rust-container-bench\"]\n--> Using cache 86109765566294cf78b361c1a27100cad20125a3dad25ab8d9eb31da806c4374\n[2/2] COMMIT rust-bench-distroless-jemalloc\n--> 861097655662\nSuccessfully tagged localhost/rust-bench-distroless-jemalloc:latest\n86109765566294cf78b361c1a27100cad20125a3dad25ab8d9eb31da806c4374",
+            "errors": []
+        }
+    ]
+}

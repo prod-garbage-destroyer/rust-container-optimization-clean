@@ -1,0 +1,121 @@
+experiment:
+  slug: rust-container-optimization
+  topic: "Beyond Alpine: Using Jemalloc and Distroless for the Ultimate Small Rust Image"
+  type: combined
+  targets:
+    - glibc
+    - alpine
+    - distroless-jemalloc
+  description: >
+    Compare three Rust container image strategies for a production HTTP server:
+    (1) standard glibc-based Rust image, (2) Alpine-based Rust image,
+    (3) Distroless base + Jemalloc memory allocator.
+
+app_spec:
+  endpoints:
+    - method: GET
+      path: /
+      description: Health check
+      request: {}
+      response:
+        status: 200
+        body: '{"status":"ok"}'
+      success_criteria: 200 OK within 5s
+
+    - method: POST
+      path: /items
+      description: Create an item
+      request:
+        headers:
+          content-type: application/json
+        body:
+          name: string
+          price: number
+      response:
+        status: 201
+        body:
+          id: string
+          name: string
+          price: number
+      success_criteria: 201 with valid JSON body containing id
+
+    - method: GET
+      path: /items
+      description: List all items
+      request: {}
+      response:
+        status: 200
+        body:
+          items: array
+          count: number
+      success_criteria: 200 with array of items
+
+    - method: GET
+      path: /items/{id}
+      description: Get item by ID
+      request: {}
+      response:
+        status: 200
+        body:
+          id: string
+          name: string
+          price: number
+      success_criteria: 200 with matching item; 404 if not found
+
+  storage: In-memory HashMap wrapped in Mutex (identical across all targets)
+  framework: actix-web 4 (identical across all targets)
+  rust_version: "1.93"
+  edition: "2024"
+
+benchmark_criteria:
+  metrics:
+    - name: image_size
+      unit: MB
+      lower_is_better: true
+      description: Compressed container image size
+
+    - name: binary_size
+      unit: MB
+      lower_is_better: true
+      description: Compiled binary size inside container
+
+    - name: layer_count
+      unit: layers
+      lower_is_better: true
+      description: Number of image layers
+
+    - name: build_duration
+      unit: s
+      lower_is_better: true
+      description: End-to-end container build time
+
+    - name: cold_start
+      unit: ms
+      lower_is_better: true
+      description: Time from container start to first successful response
+
+    - name: memory_rss
+      unit: MB
+      lower_is_better: true
+      description: Resident Set Size after 100 requests
+
+    - name: startup_binary_size
+      unit: MB
+      lower_is_better: true
+      description: Size of binary on disk at startup time
+
+  warmup:
+    requests: 10
+    concurrency: 1
+    duration_seconds: 5
+
+  measurement:
+    runs: 5
+    concurrency: 10
+    duration_seconds: 15
+    request_mix: "80% GET /items, 20% POST /items"
+
+  max_retries: 2
+  timeout_budget_seconds: 300
+
+container_runtime: podman

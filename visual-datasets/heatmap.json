@@ -1,0 +1,37 @@
+{
+  "metrics": [
+    "throughput",
+    "cold_start",
+    "memory_rss",
+    "image_size",
+    "binary_size"
+  ],
+  "targets": [
+    "glibc",
+    "alpine",
+    "distroless-jemalloc"
+  ],
+  "values": {
+    "glibc": {
+      "throughput": 34085.8,
+      "cold_start": 1,
+      "memory_rss": 3.1,
+      "image_size": 112000000,
+      "binary_size": 2692464
+    },
+    "alpine": {
+      "throughput": 33557.6,
+      "cold_start": 1,
+      "memory_rss": 1.9,
+      "image_size": 12600000,
+      "binary_size": 2626384
+    },
+    "distroless-jemalloc": {
+      "throughput": 34653.1,
+      "cold_start": 2,
+      "memory_rss": 5.1,
+      "image_size": 38500000,
+      "binary_size": 2955112
+    }
+  }
+}

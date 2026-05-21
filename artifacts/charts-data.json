@@ -1,0 +1,294 @@
+{
+  "charts": [
+    {
+      "type": "horizontal-bar",
+      "title": "Container Image Size (MB)",
+      "x_label": "Image Size (MB)",
+      "y_label": null,
+      "lower_is_better": true,
+      "annotations": [
+        {
+          "target": "glibc",
+          "value": 106.8,
+          "label": "106.8 MB"
+        },
+        {
+          "target": "alpine",
+          "value": 12.0,
+          "label": "12.0 MB"
+        },
+        {
+          "target": "distroless-jemalloc",
+          "value": 36.7,
+          "label": "36.7 MB"
+        }
+      ],
+      "series": [
+        {
+          "target": "glibc",
+          "value": 106.8,
+          "color_hint": "red"
+        },
+        {
+          "target": "alpine",
+          "value": 12.0,
+          "color_hint": "green"
+        },
+        {
+          "target": "distroless-jemalloc",
+          "value": 36.7,
+          "color_hint": "amber"
+        }
+      ]
+    },
+    {
+      "type": "horizontal-bar",
+      "title": "Binary Size (MB)",
+      "x_label": "Size (MB)",
+      "y_label": null,
+      "lower_is_better": true,
+      "annotations": [
+        {
+          "target": "glibc",
+          "value": 2.57,
+          "label": "2.57 MB"
+        },
+        {
+          "target": "alpine",
+          "value": 2.5,
+          "label": "2.5 MB"
+        },
+        {
+          "target": "distroless-jemalloc",
+          "value": 2.82,
+          "label": "2.82 MB"
+        }
+      ],
+      "series": [
+        {
+          "target": "glibc",
+          "value": 2.57,
+          "color_hint": "amber"
+        },
+        {
+          "target": "alpine",
+          "value": 2.5,
+          "color_hint": "green"
+        },
+        {
+          "target": "distroless-jemalloc",
+          "value": 2.82,
+          "color_hint": "red"
+        }
+      ]
+    },
+    {
+      "type": "horizontal-bar",
+      "title": "Throughput (req/s)",
+      "x_label": "Requests/sec",
+      "y_label": null,
+      "lower_is_better": false,
+      "annotations": [
+        {
+          "target": "distroless-jemalloc",
+          "value": 34653.1,
+          "label": "34653.1 req/s"
+        },
+        {
+          "target": "glibc",
+          "value": 34085.8,
+          "label": "34085.8 req/s"
+        },
+        {
+          "target": "alpine",
+          "value": 33557.6,
+          "label": "33557.6 req/s"
+        }
+      ],
+      "series": [
+        {
+          "target": "distroless-jemalloc",
+          "value": 34653.1,
+          "color_hint": "green"
+        },
+        {
+          "target": "glibc",
+          "value": 34085.8,
+          "color_hint": "amber"
+        },
+        {
+          "target": "alpine",
+          "value": 33557.6,
+          "color_hint": "amber"
+        }
+      ]
+    },
+    {
+      "type": "horizontal-bar",
+      "title": "Cold Start Time (ms)",
+      "x_label": "Milliseconds",
+      "y_label": null,
+      "lower_is_better": true,
+      "annotations": [
+        {
+          "target": "glibc",
+          "value": 1,
+          "label": "1 ms"
+        },
+        {
+          "target": "alpine",
+          "value": 1,
+          "label": "1 ms"
+        },
+        {
+          "target": "distroless-jemalloc",
+          "value": 2,
+          "label": "2 ms"
+        }
+      ],
+      "series": [
+        {
+          "target": "glibc",
+          "value": 1,
+          "color_hint": "green"
+        },
+        {
+          "target": "alpine",
+          "value": 1,
+          "color_hint": "green"
+        },
+        {
+          "target": "distroless-jemalloc",
+          "value": 2,
+          "color_hint": "red"
+        }
+      ]
+    },
+    {
+      "type": "horizontal-bar",
+      "title": "Memory Usage After Load (MB RSS)",
+      "x_label": "MB",
+      "y_label": null,
+      "lower_is_better": true,
+      "annotations": [
+        {
+          "target": "glibc",
+          "value": 3.1,
+          "label": "3.1 MB"
+        },
+        {
+          "target": "alpine",
+          "value": 1.9,
+          "label": "1.9 MB"
+        },
+        {
+          "target": "distroless-jemalloc",
+          "value": 5.1,
+          "label": "5.1 MB"
+        }
+      ],
+      "series": [
+        {
+          "target": "glibc",
+          "value": 3.1,
+          "color_hint": "amber"
+        },
+        {
+          "target": "alpine",
+          "value": 1.9,
+          "color_hint": "green"
+        },
+        {
+          "target": "distroless-jemalloc",
+          "value": 5.1,
+          "color_hint": "red"
+        }
+      ]
+    },
+    {
+      "type": "line",
+      "title": "Throughput Across 5 Runs",
+      "x_label": "Run",
+      "y_label": "req/s",
+      "lower_is_better": false,
+      "annotations": [],
+      "series": [
+        {
+          "target": "glibc",
+          "values": [
+            {
+              "run": 1,
+              "value": 32680.3981
+            },
+            {
+              "run": 2,
+              "value": 34254.3429
+            },
+            {
+              "run": 3,
+              "value": 34646.609
+            },
+            {
+              "run": 4,
+              "value": 34505.9312
+            },
+            {
+              "run": 5,
+              "value": 34341.9556
+            }
+          ]
+        },
+        {
+          "target": "alpine",
+          "values": [
+            {
+              "run": 1,
+              "value": 33647.3301
+            },
+            {
+              "run": 2,
+              "value": 33355.4722
+            },
+            {
+              "run": 3,
+              "value": 33787.9173
+            },
+            {
+              "run": 4,
+              "value": 33510.0077
+            },
+            {
+              "run": 5,
+              "value": 33487.0698
+            }
+          ]
+        },
+        {
+          "target": "distroless-jemalloc",
+          "values": [
+            {
+              "run": 1,
+              "value": 34593.5301
+            },
+            {
+              "run": 2,
+              "value": 34895.4424
+            },
+            {
+              "run": 3,
+              "value": 34819.4999
+            },
+            {
+              "run": 4,
+              "value": 34754.628
+            },
+            {
+              "run": 5,
+              "value": 34202.1565
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

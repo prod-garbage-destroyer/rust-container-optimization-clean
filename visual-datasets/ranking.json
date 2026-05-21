@@ -1,0 +1,97 @@
+[
+  {
+    "metric": "throughput",
+    "unit": "req/s",
+    "lower_is_better": false,
+    "ranking": [
+      {
+        "target": "distroless-jemalloc",
+        "value": 34653.1
+      },
+      {
+        "target": "glibc",
+        "value": 34085.8
+      },
+      {
+        "target": "alpine",
+        "value": 33557.6
+      }
+    ]
+  },
+  {
+    "metric": "cold_start",
+    "unit": "ms",
+    "lower_is_better": true,
+    "ranking": [
+      {
+        "target": "glibc",
+        "value": 1
+      },
+      {
+        "target": "alpine",
+        "value": 1
+      },
+      {
+        "target": "distroless-jemalloc",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "metric": "memory_rss",
+    "unit": "MB",
+    "lower_is_better": true,
+    "ranking": [
+      {
+        "target": "alpine",
+        "value": 1.9
+      },
+      {
+        "target": "glibc",
+        "value": 3.1
+      },
+      {
+        "target": "distroless-jemalloc",
+        "value": 5.1
+      }
+    ]
+  },
+  {
+    "metric": "image_size",
+    "unit": "MB",
+    "lower_is_better": true,
+    "ranking": [
+      {
+        "target": "alpine",
+        "value": 12600000
+      },
+      {
+        "target": "distroless-jemalloc",
+        "value": 38500000
+      },
+      {
+        "target": "glibc",
+        "value": 112000000
+      }
+    ]
+  },
+  {
+    "metric": "binary_size",
+    "unit": "bytes",
+    "lower_is_better": true,
+    "ranking": [
+      {
+        "target": "alpine",
+        "value": 2626384
+      },
+      {
+        "target": "glibc",
+        "value": 2692464
+      },
+      {
+        "target": "distroless-jemalloc",
+        "value": 2955112
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+    "targets": [
+        {
+            "name": "glibc",
+            "exit_code": 0,
+            "total": 5,
+            "passed": 5,
+            "failed": 0,
+            "failures": []
+        },
+        {
+            "name": "alpine",
+            "exit_code": 0,
+            "total": 5,
+            "passed": 5,
+            "failed": 0,
+            "failures": []
+        },
+        {
+            "name": "distroless-jemalloc",
+            "exit_code": 0,
+            "total": 5,
+            "passed": 5,
+            "failed": 0,
+            "failures": []
+        }
+    ]
+}

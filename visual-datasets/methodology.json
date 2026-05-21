@@ -1,0 +1,17 @@
+{
+  "warmup_runs": 10,
+  "measurement_runs": 5,
+  "concurrency": 10,
+  "duration_seconds": 15,
+  "request_mix": "80% GET /items, 20% POST /items",
+  "container_runtime": "podman",
+  "build_strategy": "multi-stage Docker builds with rust:1.83",
+  "metrics_collected": [
+    "throughput",
+    "latency_avg",
+    "cold_start",
+    "memory_rss",
+    "binary_size",
+    "image_size"
+  ]
+}

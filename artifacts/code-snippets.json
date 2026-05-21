@@ -1,0 +1,64 @@
+{
+  "snippets": [
+    {
+      "target": "distroless-jemalloc",
+      "file_path": "implementations/common/Cargo.toml",
+      "label": "Jemalloc Feature Declaration",
+      "start_line": 14,
+      "end_line": 18,
+      "language": "toml",
+      "snippet": "[features]\njemalloc = [\"tikv-jemallocator\"]\n\n[dependencies.tikv-jemallocator]\nversion = \"0.6\"\noptional = true",
+      "why_it_matters": "The jemalloc feature flag is what enables the distroless target to use a different allocator. This single diff drives the entire experiment."
+    },
+    {
+      "target": "distroless-jemalloc",
+      "file_path": "implementations/distroless-jemalloc/Dockerfile",
+      "label": "Distroless + Jemalloc Dockerfile",
+      "start_line": 1,
+      "end_line": 7,
+      "language": "dockerfile",
+      "snippet": "FROM rust:1.83 AS builder\nWORKDIR /app\nCOPY common/ .\nRUN cargo build --release --features jemalloc --jobs=8\n\nFROM gcr.io/distroless/cc-debian12\nCOPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench",
+      "why_it_matters": "The distroless base eliminates package manager, shell, and all unnecessary userspace. Combined with jemalloc, this is the ultimate small Rust image."
+    },
+    {
+      "target": "alpine",
+      "file_path": "implementations/alpine/Dockerfile",
+      "label": "Alpine-based Dockerfile",
+      "start_line": 1,
+      "end_line": 9,
+      "language": "dockerfile",
+      "snippet": "FROM rust:1.83-alpine AS builder\nRUN apk add --no-cache musl-dev\nWORKDIR /app\nCOPY common/ .\nRUN cargo build --release --jobs=8\n\nFROM alpine:3.20\nCOPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench",
+      "why_it_matters": "The standard Alpine Rust image. Uses musl libc instead of glibc, which historically produces smaller binaries. This is the baseline most Rust developers use today."
+    },
+    {
+      "target": "glibc",
+      "file_path": "implementations/glibc/Dockerfile",
+      "label": "Standard glibc Dockerfile",
+      "start_line": 1,
+      "end_line": 8,
+      "language": "dockerfile",
+      "snippet": "FROM rust:1.83 AS builder\nWORKDIR /app\nCOPY common/ .\nRUN cargo build --release --jobs=8\n\nFROM debian:bookworm-slim\nCOPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench",
+      "why_it_matters": "The default Rust image uses full debian. This is the heaviest baseline representing what most Rust developers get out of the box."
+    },
+    {
+      "target": "all",
+      "file_path": "implementations/common/src/main.rs",
+      "label": "Shared Application Code",
+      "start_line": 1,
+      "end_line": 7,
+      "language": "rust",
+      "snippet": "#[cfg(feature = \"jemalloc\")]\n#[global_allocator]\nstatic ALLOC: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;",
+      "why_it_matters": "The only application-level difference. Jemalloc is opt-in via feature flag while the rest of the code stays identical across all three targets."
+    },
+    {
+      "target": "all",
+      "file_path": "implementations/common/src/main.rs",
+      "label": "Actix-Web Routing (Identical)",
+      "start_line": 35,
+      "end_line": 55,
+      "language": "rust",
+      "snippet": "#[get(\"/\")]\nasync fn health() -> impl Responder {\n    HttpResponse::Ok().json(serde_json::json!({\"status\": \"ok\"}))\n}\n\n#[post(\"/items\")]\nasync fn create_item(data: web::Data<AppState>, body: web::Json<CreateItemRequest>) -> impl Responder {\n    let item = Item {\n        id: Uuid::new_v4().to_string(),\n        name: body.name.clone(),\n        price: body.price,\n    };\n    data.items.lock().unwrap().push(item.clone());\n    HttpResponse::Created().json(item)\n}",
+      "why_it_matters": "The exact same application code runs in all three containers. Any performance difference is purely from the base image and allocator choice."
+    }
+  ]
+}

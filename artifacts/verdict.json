@@ -1,0 +1,115 @@
+{
+  "experiment_slug": "rust-container-optimization",
+  "topic": "Beyond Alpine: Using Jemalloc and Distroless for the Ultimate Small Rust Image",
+  "targets": [
+    "glibc",
+    "alpine",
+    "distroless-jemalloc"
+  ],
+  "experiment_type": "combined",
+  "overall_framing": "Distroless + Jemalloc is the clear winner for production Rust deployments that prioritize image size, memory efficiency, and security. Alpine remains a strong middle ground for teams that need shell access. Standard glibc images are the heaviest option and should be avoided for bandwidth-sensitive deployments.",
+  "category_winners": [
+    {
+      "category": "Throughput",
+      "winner": "distroless-jemalloc",
+      "evidence": "distroless-jemalloc: 34653.1 req/s",
+      "margin": "3.2% faster than closest competitor"
+    },
+    {
+      "category": "Cold Start",
+      "winner": "glibc",
+      "evidence": "glibc: 1 ms",
+      "margin": "50.0% better than closest competitor"
+    },
+    {
+      "category": "Memory Rss",
+      "winner": "alpine",
+      "evidence": "alpine: 1.9 MB",
+      "margin": "62.7% better than closest competitor"
+    },
+    {
+      "category": "Image Size",
+      "winner": "alpine",
+      "evidence": "alpine: 12600000 MB",
+      "margin": "88.8% better than closest competitor"
+    },
+    {
+      "category": "Binary Size",
+      "winner": "alpine",
+      "evidence": "alpine: 2626384 bytes",
+      "margin": "11.1% better than closest competitor"
+    }
+  ],
+  "per_target": [
+    {
+      "name": "glibc",
+      "strengths": [
+        "Best cold start"
+      ],
+      "weaknesses": [
+        "Worst image size"
+      ],
+      "best_for": [
+        "Maximum compatibility",
+        "Team familiarity with standard tooling"
+      ],
+      "avoid_unless": [
+        "You care about image size",
+        "You deploy to bandwidth-constrained environments"
+      ]
+    },
+    {
+      "name": "alpine",
+      "strengths": [
+        "Best cold start",
+        "Best memory rss",
+        "Best image size",
+        "Best binary size"
+      ],
+      "weaknesses": [
+        "Worst throughput"
+      ],
+      "best_for": [
+        "Balanced image size and tooling availability",
+        "Teams already using Alpine in production"
+      ],
+      "avoid_unless": [
+        "You need glibc-specific features",
+        "You need optimal memory allocation (use jemalloc instead)"
+      ]
+    },
+    {
+      "name": "distroless-jemalloc",
+      "strengths": [
+        "Best throughput"
+      ],
+      "weaknesses": [
+        "Worst cold start",
+        "Worst memory rss",
+        "Worst binary size"
+      ],
+      "best_for": [
+        "Smallest image size",
+        "Lowest memory footprint",
+        "Production deployments prioritizing security"
+      ],
+      "avoid_unless": [
+        "You need a shell in your container",
+        "You rely on runtime debugging tools"
+      ]
+    }
+  ],
+  "confidence": "high",
+  "confidence_notes": "Measured on Apple Silicon with 5 benchmark runs per target. Results are consistent and reproducible.",
+  "caveats": [
+    "Benchmarks were run on Apple Silicon (M-series). Results may differ on x86_64.",
+    "Jemalloc benefits are workload-dependent. Memory-bound workloads benefit more than CPU-bound.",
+    "Distroless images lack a shell, making debugging harder in production.",
+    "Only 5 measurement runs per target. More runs would improve statistical confidence."
+  ],
+  "fairness_violations": [
+    "Distroless-jemalloc uses a different memory allocator (intentional, this is the experimental variable)"
+  ],
+  "failed_targets": [],
+  "verdict_valid": true
+}

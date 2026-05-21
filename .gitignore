@@ -1,0 +1,18 @@
+# Rust build artifacts
+target/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+
+# Private keys, secrets
+*.pem
+*.key
+.env
+
+# Temp files
+/private/tmp/
+/tmp/

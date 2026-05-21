@@ -1,0 +1,24 @@
+{
+  "title": "Image Size vs Throughput",
+  "x_metric": "image_size",
+  "x_unit": "bytes",
+  "y_metric": "throughput",
+  "y_unit": "req/s",
+  "points": [
+    {
+      "target": "glibc",
+      "x": 112000000,
+      "y": 34085.8
+    },
+    {
+      "target": "alpine",
+      "x": 12600000,
+      "y": 33557.6
+    },
+    {
+      "target": "distroless-jemalloc",
+      "x": 38500000,
+      "y": 34653.1
+    }
+  ]
+}

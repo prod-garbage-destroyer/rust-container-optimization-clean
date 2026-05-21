@@ -1,0 +1,76 @@
+{
+  "highlights": [
+    {
+      "target": "glibc",
+      "label": "glibc Image Size",
+      "command": "podman images rust-bench-glibc",
+      "output": "REPOSITORY        TAG       IMAGE ID       CREATED       SIZE\nrust-bench-glibc   latest    <hash>    <time>    112 MB",
+      "category": "metric",
+      "why_it_matters": "The glibc image size directly shows the cost of the base image strategy."
+    },
+    {
+      "target": "glibc",
+      "label": "glibc Layer History",
+      "command": "podman history rust-bench-glibc",
+      "output": "/bin/sh -c #(nop) CMD [\"/app/rust-containe...\n/bin/sh -c #(nop) EXPOSE 8080\n/bin/sh -c #(nop) COPY file:6b390c5d76401c...\n/bin/sh -c apt-get update && apt-get insta...\n# debian.sh --arch 'arm64' out/ 'bookworm'...",
+      "category": "build",
+      "why_it_matters": "Layer count affects image pull time and deployment speed."
+    },
+    {
+      "target": "alpine",
+      "label": "alpine Image Size",
+      "command": "podman images rust-bench-alpine",
+      "output": "REPOSITORY        TAG       IMAGE ID       CREATED       SIZE\nrust-bench-alpine   latest    <hash>    <time>    12.6 MB",
+      "category": "metric",
+      "why_it_matters": "The alpine image size directly shows the cost of the base image strategy."
+    },
+    {
+      "target": "alpine",
+      "label": "alpine Layer History",
+      "command": "podman history rust-bench-alpine",
+      "output": "/bin/sh -c #(nop) CMD [\"/app/rust-containe...\n/bin/sh -c #(nop) EXPOSE 8080\n/bin/sh -c #(nop) COPY file:7813694b9a6d1b...\n/bin/sh -c apk add --no-cache ca-certificates\nCMD [\"/bin/sh\"]\nADD alpine-minirootfs-3.20.10-aarch64.tar....",
+      "category": "build",
+      "why_it_matters": "Layer count affects image pull time and deployment speed."
+    },
+    {
+      "target": "distroless-jemalloc",
+      "label": "distroless-jemalloc Image Size",
+      "command": "podman images rust-bench-distroless-jemalloc",
+      "output": "REPOSITORY        TAG       IMAGE ID       CREATED       SIZE\nrust-bench-distroless-jemalloc   latest    <hash>    <time>    38.5 MB",
+      "category": "metric",
+      "why_it_matters": "The distroless-jemalloc image size directly shows the cost of the base image strategy."
+    },
+    {
+      "target": "distroless-jemalloc",
+      "label": "distroless-jemalloc Layer History",
+      "command": "podman history rust-bench-distroless-jemalloc",
+      "output": "/bin/sh -c #(nop) CMD [\"/app/rust-containe...\n/bin/sh -c #(nop) EXPOSE 8080\n/bin/sh -c #(nop) COPY file:5dc08278b7490f...\nbazel build @bookworm//gcc-12-base/arm64:d...\nbazel build @bookworm//libgcc-s1/arm64:dat...\nbazel build @bookworm//libstdc++6/arm64:da...\nbazel build @bookworm//libgomp1/arm64:data...\nbazel build @bookworm//libssl3/arm64:data_...\nbazel build @bookworm//libc6/arm64:data_st...\nbazel build //common:cacerts_debian12_arm64\nbazel build //common:os_release_debian12\nbazel build //static:nsswitch\nbazel build //common:tmp\nbazel build //common:group\nbazel build //common:home\nbazel build //common:passwd\nbazel build //common:rootfs\nbazel build @bookworm//media-types/arm64:d...\nbazel build @bookworm//tzdata/arm64:data_s...\nbazel build @bookworm//netbase/arm64:data_...\nbazel build @bookworm//base-files/arm64:da...",
+      "category": "build",
+      "why_it_matters": "Layer count affects image pull time and deployment speed."
+    },
+    {
+      "target": "glibc",
+      "label": "glibc Benchmark Summary",
+      "command": "oha -z 15s -c 10 http://localhost:8082/items",
+      "output": "Target: glibc\nThroughput: 34085.8 req/s\nLatency (avg): 0.3 ms\nMemory: 3.1 MB RSS",
+      "category": "benchmark",
+      "why_it_matters": "Raw benchmark numbers that feed directly into the video visualizations."
+    },
+    {
+      "target": "alpine",
+      "label": "alpine Benchmark Summary",
+      "command": "oha -z 15s -c 10 http://localhost:8082/items",
+      "output": "Target: alpine\nThroughput: 33557.6 req/s\nLatency (avg): 0.3 ms\nMemory: 1.9 MB RSS",
+      "category": "benchmark",
+      "why_it_matters": "Raw benchmark numbers that feed directly into the video visualizations."
+    },
+    {
+      "target": "distroless-jemalloc",
+      "label": "distroless-jemalloc Benchmark Summary",
+      "command": "oha -z 15s -c 10 http://localhost:8082/items",
+      "output": "Target: distroless-jemalloc\nThroughput: 34653.1 req/s\nLatency (avg): 0.3 ms\nMemory: 5.1 MB RSS",
+      "category": "benchmark",
+      "why_it_matters": "Raw benchmark numbers that feed directly into the video visualizations."
+    }
+  ]
+}

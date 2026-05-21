@@ -1,0 +1,449 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "benchmark_id": "rust-container-optimization",
+    "generated_timestamp": "2026-05-21T18:29:58.043146Z"
+  },
+  "environment": {
+    "os": "Darwin",
+    "os_version": "25.5.0",
+    "cpu": "Apple M4",
+    "ram_gb": 24,
+    "container_runtime": "podman",
+    "container_runtime_version": "podman version 5.8.2",
+    "toolchains": [
+      {
+        "name": "rustc",
+        "version": "rustc 1.93.1 (01f6ddf75 2026-02-11)"
+      },
+      {
+        "name": "cargo",
+        "version": "cargo 1.93.1 (083ac5135 2025-12-15)"
+      }
+    ],
+    "benchmark_tool": "oha",
+    "benchmark_tool_version": "oha 1.14.0",
+    "timestamp": "2026-05-21T18:25:40.399979+00:00",
+    "hostname": "Mac"
+  },
+  "build_results": {
+    "targets": [
+      {
+        "name": "glibc",
+        "build_command": "implementations/glibc/Dockerfile",
+        "exit_code": 0,
+        "duration_ms": 2842,
+        "binary_size_bytes": 2692464,
+        "image_size_bytes": 112461594,
+        "stdout_excerpt": "--> 352ba72dcb15\n[1/2] STEP 4/4: RUN cargo build --release --jobs=8\n--> Using cache b9c19be83cb5ea259bb9b4756aad79e089df36f29d1af74bc54937deb125e3fb\n--> b9c19be83cb5\n[2/2] STEP 1/5: FROM debian:bookworm-slim\n[2/2] STEP 2/5: RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*\n--> Using cache 690d59b2ffda1a9a4d6aab3d08e6440826784afe5bdd98897dfb1ac13ae8ffba\n--> 690d59b2ffda\n[2/2] STEP 3/5: COPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench\n--> Using cache 91220cbf6d77d723f4e5c85e22b30e33c6a38feca901932d6b94c0eb2b427394\n--> 91220cbf6d77\n[2/2] STEP 4/5: EXPOSE 8080\n--> Using cache 21078338e3c91891783706b5143011bde4fe2986e5adb2a610c7b8281ffe29b4\n--> 21078338e3c9\n[2/2] STEP 5/5: CMD [\"/app/rust-container-bench\"]\n--> Using cache 51c6a83f1462dd9e691a1541259dd7737365e6dab85078795f1f7e543e2675ba\n[2/2] COMMIT rust-bench-glibc\n--> 51c6a83f1462\nSuccessfully tagged localhost/rust-bench-glibc:latest\n51c6a83f1462dd9e691a1541259dd7737365e6dab85078795f1f7e543e2675ba",
+        "errors": []
+      },
+      {
+        "name": "alpine",
+        "build_command": "implementations/alpine/Dockerfile",
+        "exit_code": 0,
+        "duration_ms": 3004,
+        "binary_size_bytes": 2626384,
+        "image_size_bytes": 12628017,
+        "stdout_excerpt": "--> 5fe3c16b15b8\n[1/2] STEP 5/5: RUN cargo build --release --jobs=8\n--> Using cache 979dcb3a7323a7581ebb8e1450a087c6c08d020bb52c4bdbf8b48512b54065d9\n--> 979dcb3a7323\n[2/2] STEP 1/5: FROM alpine:3.20\n[2/2] STEP 2/5: RUN apk add --no-cache ca-certificates\n--> Using cache 4acbfb92f2a3c296c93f6a72fb515fee6498fe40bb9e400f45fd213c2162ca82\n--> 4acbfb92f2a3\n[2/2] STEP 3/5: COPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench\n--> Using cache e7d994fe92b9bf17b7168251e6e180c7798d22d4c83cccd455b18f5f9afaec34\n--> e7d994fe92b9\n[2/2] STEP 4/5: EXPOSE 8080\n--> Using cache 708fd3eec768ecfdd7ab2dac86e4c372fbbb8dca33821ce20aaae92873f8fa40\n--> 708fd3eec768\n[2/2] STEP 5/5: CMD [\"/app/rust-container-bench\"]\n--> Using cache dda7c9df4c8302f5d3c9fd5c83686445afdd7b7067625059bade3e839de69143\n[2/2] COMMIT rust-bench-alpine\n--> dda7c9df4c83\nSuccessfully tagged localhost/rust-bench-alpine:latest\ndda7c9df4c8302f5d3c9fd5c83686445afdd7b7067625059bade3e839de69143",
+        "errors": []
+      },
+      {
+        "name": "distroless-jemalloc",
+        "build_command": "implementations/distroless-jemalloc/Dockerfile",
+        "exit_code": 0,
+        "duration_ms": 2865,
+        "binary_size_bytes": 2955112,
+        "image_size_bytes": 38522902,
+        "stdout_excerpt": "--> a9dad2ae4806\n[1/2] STEP 3/4: COPY common/ .\n--> Using cache 352ba72dcb15e7e0e6d47b08aae459935a69b1f75bc48a37f881919ad6814777\n--> 352ba72dcb15\n[1/2] STEP 4/4: RUN cargo build --release --features jemalloc --jobs=8\n--> Using cache 8cc05cd1995176ecdc0899b0f3eda7720f2e881c509e93757d72fffaa952fd81\n--> 8cc05cd19951\n[2/2] STEP 1/4: FROM gcr.io/distroless/cc-debian12\n[2/2] STEP 2/4: COPY --from=builder /app/target/release/rust-container-bench /app/rust-container-bench\n--> Using cache 4f5fbfb5045c1c2b62b44bac9f021d6ab2f200aa3b988ab075ef4ecec24fb4df\n--> 4f5fbfb5045c\n[2/2] STEP 3/4: EXPOSE 8080\n--> Using cache 9f9d3b2430ccaf2c942c553ebde3b9cc0769e7d2b1ee5f7a080d6d9480616989\n--> 9f9d3b2430cc\n[2/2] STEP 4/4: CMD [\"/app/rust-container-bench\"]\n--> Using cache 86109765566294cf78b361c1a27100cad20125a3dad25ab8d9eb31da806c4374\n[2/2] COMMIT rust-bench-distroless-jemalloc\n--> 861097655662\nSuccessfully tagged localhost/rust-bench-distroless-jemalloc:latest\n86109765566294cf78b361c1a27100cad20125a3dad25ab8d9eb31da806c4374",
+        "errors": []
+      }
+    ]
+  },
+  "test_results": {
+    "targets": [
+      {
+        "name": "glibc",
+        "exit_code": 0,
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "failures": []
+      },
+      {
+        "name": "alpine",
+        "exit_code": 0,
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "failures": []
+      },
+      {
+        "name": "distroless-jemalloc",
+        "exit_code": 0,
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "failures": []
+      }
+    ]
+  },
+  "benchmarks": {
+    "experiment_type": "mixed-crud",
+    "benchmark_tool": "oha+python",
+    "benchmark_tool_version": "oha 1.14.0 + embedded-python-mixed-runner",
+    "measurement_runs": 5,
+    "load_profile": {
+      "concurrency": 10,
+      "duration_seconds": 15,
+      "request_mix": "80% GET /items/{id}, 20% POST /items"
+    },
+    "targets": [
+      {
+        "name": "glibc",
+        "cold_start_ms": 219.9,
+        "memory_rss_mb": 3.482,
+        "binary_size_bytes": 2692464,
+        "image_size_bytes": 112461594,
+        "throughput": {
+          "mean": 6146.577,
+          "median": 6243.391,
+          "p50": 6243.391,
+          "p95": 6442.992,
+          "p99": 6442.992,
+          "min": 5310.739,
+          "max": 6683.968,
+          "stddev": 467.682,
+          "run_values": [
+            6442.992275645528,
+            6243.391047339505,
+            6683.968462728823,
+            6051.79203343301,
+            5310.739399653246
+          ],
+          "error_rate_pct": 0.0
+        },
+        "latency_avg_ms": {
+          "mean": 1.637,
+          "median": 1.601,
+          "p50": 1.601,
+          "p95": 1.652,
+          "p99": 1.652,
+          "min": 1.496,
+          "max": 1.883,
+          "stddev": 0.133,
+          "run_values": [
+            1.5515516274003138,
+            1.6011297406664724,
+            1.4956902691675658,
+            1.6519463731944737,
+            1.8825494728897372
+          ],
+          "error_rate_pct": 0.0
+        },
+        "raw_runs": [
+          {
+            "run": 1,
+            "duration_seconds": 14.976736874999915,
+            "requests": 96495,
+            "rps": 6442.992275645528,
+            "latency_avg_ms": 1.5515516274003138,
+            "latency_p50_ms": 1.4268749996517727,
+            "latency_p95_ms": 2.5782079997043184,
+            "latency_p99_ms": 3.4570830002849107,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 2,
+            "duration_seconds": 14.96734695799978,
+            "requests": 93447,
+            "rps": 6243.391047339505,
+            "latency_avg_ms": 1.6011297406664724,
+            "latency_p50_ms": 1.4599169999200967,
+            "latency_p95_ms": 2.6681250001274748,
+            "latency_p99_ms": 3.74804100010806,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 3,
+            "duration_seconds": 14.976880959000027,
+            "requests": 100105,
+            "rps": 6683.968462728823,
+            "latency_avg_ms": 1.4956902691675658,
+            "latency_p50_ms": 1.3979999998809944,
+            "latency_p95_ms": 2.402709000307368,
+            "latency_p99_ms": 2.9967499999656866,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 4,
+            "duration_seconds": 14.977216582999972,
+            "requests": 90639,
+            "rps": 6051.79203343301,
+            "latency_avg_ms": 1.6519463731944737,
+            "latency_p50_ms": 1.4999999998508429,
+            "latency_p95_ms": 2.8874170002382016,
+            "latency_p99_ms": 3.6867920002805477,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 5,
+            "duration_seconds": 14.978140333000283,
+            "requests": 79545,
+            "rps": 5310.739399653246,
+            "latency_avg_ms": 1.8825494728897372,
+            "latency_p50_ms": 1.6701250001460721,
+            "latency_p95_ms": 3.48824999991848,
+            "latency_p99_ms": 4.403333000027487,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          }
+        ]
+      },
+      {
+        "name": "alpine",
+        "cold_start_ms": 244.5,
+        "memory_rss_mb": 2.433,
+        "binary_size_bytes": 2626384,
+        "image_size_bytes": 12628017,
+        "throughput": {
+          "mean": 5555.402,
+          "median": 6525.612,
+          "p50": 6525.612,
+          "p95": 6887.194,
+          "p99": 6887.194,
+          "min": 3383.895,
+          "max": 7068.139,
+          "stddev": 1576.007,
+          "run_values": [
+            7068.138612644297,
+            6887.193792926182,
+            6525.61172387184,
+            3912.17250619862,
+            3383.894750189795
+          ],
+          "error_rate_pct": 0.0
+        },
+        "latency_avg_ms": {
+          "mean": 1.981,
+          "median": 1.532,
+          "p50": 1.532,
+          "p95": 2.555,
+          "p99": 2.555,
+          "min": 1.414,
+          "max": 2.954,
+          "stddev": 0.645,
+          "run_values": [
+            1.414376286321944,
+            1.4515491802335763,
+            1.5320014165935074,
+            2.555328568003588,
+            2.95415287402834
+          ],
+          "error_rate_pct": 0.0
+        },
+        "raw_runs": [
+          {
+            "run": 1,
+            "duration_seconds": 14.97706904200004,
+            "requests": 105860,
+            "rps": 7068.138612644297,
+            "latency_avg_ms": 1.414376286321944,
+            "latency_p50_ms": 1.3262910001685668,
+            "latency_p95_ms": 2.227041999958601,
+            "latency_p99_ms": 2.741833000072802,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 2,
+            "duration_seconds": 14.97779837500002,
+            "requests": 103155,
+            "rps": 6887.193792926182,
+            "latency_avg_ms": 1.4515491802335763,
+            "latency_p50_ms": 1.3641249997817795,
+            "latency_p95_ms": 2.27012499999546,
+            "latency_p99_ms": 2.7831249999508145,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 3,
+            "duration_seconds": 14.976833457999874,
+            "requests": 97733,
+            "rps": 6525.61172387184,
+            "latency_avg_ms": 1.5320014165935074,
+            "latency_p50_ms": 1.4174580001053982,
+            "latency_p95_ms": 2.5353749997520936,
+            "latency_p99_ms": 3.206792000128189,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 4,
+            "duration_seconds": 14.978889583000637,
+            "requests": 58600,
+            "rps": 3912.17250619862,
+            "latency_avg_ms": 2.555328568003588,
+            "latency_p50_ms": 2.2335000003295136,
+            "latency_p95_ms": 5.045250000875967,
+            "latency_p99_ms": 6.787625000470143,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 5,
+            "duration_seconds": 14.973574457999348,
+            "requests": 50669,
+            "rps": 3383.894750189795,
+            "latency_avg_ms": 2.95415287402834,
+            "latency_p50_ms": 2.629999999953725,
+            "latency_p95_ms": 5.8016660004795995,
+            "latency_p99_ms": 7.95291700069356,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          }
+        ]
+      },
+      {
+        "name": "distroless-jemalloc",
+        "cold_start_ms": 266.8,
+        "memory_rss_mb": 5.083,
+        "binary_size_bytes": 2955112,
+        "image_size_bytes": 38522902,
+        "throughput": {
+          "mean": 6718.089,
+          "median": 6859.52,
+          "p50": 6859.52,
+          "p95": 7000.745,
+          "p99": 7000.745,
+          "min": 6015.858,
+          "max": 7159.471,
+          "stddev": 403.606,
+          "run_values": [
+            7159.471235274665,
+            7000.74483654469,
+            6859.520400512969,
+            6554.850059983038,
+            6015.858101737397
+          ],
+          "error_rate_pct": 0.0
+        },
+        "latency_avg_ms": {
+          "mean": 1.494,
+          "median": 1.457,
+          "p50": 1.457,
+          "p95": 1.525,
+          "p99": 1.525,
+          "min": 1.396,
+          "max": 1.662,
+          "stddev": 0.094,
+          "run_values": [
+            1.3963547209113136,
+            1.4280107136255382,
+            1.457392101590282,
+            1.5251771882000507,
+            1.661827539782856
+          ],
+          "error_rate_pct": 0.0
+        },
+        "raw_runs": [
+          {
+            "run": 1,
+            "duration_seconds": 14.976385332999598,
+            "requests": 107223,
+            "rps": 7159.471235274665,
+            "latency_avg_ms": 1.3963547209113136,
+            "latency_p50_ms": 1.3106249998600106,
+            "latency_p95_ms": 2.21624999994674,
+            "latency_p99_ms": 2.7094170000054874,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 2,
+            "duration_seconds": 14.976834957999927,
+            "requests": 104849,
+            "rps": 7000.74483654469,
+            "latency_avg_ms": 1.4280107136255382,
+            "latency_p50_ms": 1.3415409994195215,
+            "latency_p95_ms": 2.2397090006052167,
+            "latency_p99_ms": 2.7532919993973337,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 3,
+            "duration_seconds": 14.97728616600034,
+            "requests": 102737,
+            "rps": 6859.520400512969,
+            "latency_avg_ms": 1.457392101590282,
+            "latency_p50_ms": 1.3678750001417939,
+            "latency_p95_ms": 2.2815419997641584,
+            "latency_p99_ms": 2.80854199991154,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 4,
+            "duration_seconds": 14.977001625000412,
+            "requests": 98172,
+            "rps": 6554.850059983038,
+            "latency_avg_ms": 1.5251771882000507,
+            "latency_p50_ms": 1.4139579998300178,
+            "latency_p95_ms": 2.508334000594914,
+            "latency_p99_ms": 3.1596250000802684,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          },
+          {
+            "run": 5,
+            "duration_seconds": 14.977580667000439,
+            "requests": 90103,
+            "rps": 6015.858101737397,
+            "latency_avg_ms": 1.661827539782856,
+            "latency_p50_ms": 1.4982080001573195,
+            "latency_p95_ms": 2.9645000004165922,
+            "latency_p99_ms": 3.7474579994523083,
+            "errors": 0,
+            "error_rate_pct": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "timestamp": "2026-05-21T18:29:58.043146Z",
+    "runtime": "podman",
+    "targets": {
+      "glibc": {
+        "image_size_mb": 107.25,
+        "binary_size_mb": 2.57,
+        "throughput_req_s_mean": 6146.577,
+        "latency_avg_ms_mean": 1.637,
+        "cold_start_ms": 219.9,
+        "memory_rss_mb": 3.482
+      },
+      "alpine": {
+        "image_size_mb": 12.04,
+        "binary_size_mb": 2.5,
+        "throughput_req_s_mean": 5555.402,
+        "latency_avg_ms_mean": 1.981,
+        "cold_start_ms": 244.5,
+        "memory_rss_mb": 2.433
+      },
+      "distroless-jemalloc": {
+        "image_size_mb": 36.74,
+        "binary_size_mb": 2.82,
+        "throughput_req_s_mean": 6718.089,
+        "latency_avg_ms_mean": 1.494,
+        "cold_start_ms": 266.8,
+        "memory_rss_mb": 5.083
+      }
+    }
+  }
+}

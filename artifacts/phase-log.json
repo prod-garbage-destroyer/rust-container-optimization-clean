@@ -1,0 +1,74 @@
+[
+  {
+    "phase": "environment",
+    "phase_start_ts": "2026-05-21T17:48:45.485345+00:00",
+    "phase_end_ts": "2026-05-21T17:48:45.485350+00:00",
+    "status": "ok",
+    "duration_ms": 296,
+    "commands": []
+  },
+  {
+    "phase": "build",
+    "phase_start_ts": "2026-05-21T17:48:59.788788+00:00",
+    "phase_end_ts": "2026-05-21T17:48:59.788811+00:00",
+    "status": "ok",
+    "duration_ms": 14303,
+    "commands": []
+  },
+  {
+    "phase": "verify",
+    "phase_start_ts": "2026-05-21T17:49:11.080628+00:00",
+    "phase_end_ts": "2026-05-21T17:49:11.080656+00:00",
+    "status": "ok",
+    "duration_ms": 11292,
+    "commands": []
+  },
+  {
+    "phase": "benchmark",
+    "phase_start_ts": "2026-05-21T17:53:31.832898+00:00",
+    "phase_end_ts": "2026-05-21T17:53:31.832928+00:00",
+    "status": "ok",
+    "duration_ms": 260752,
+    "commands": []
+  },
+  {
+    "phase": "visual-datasets",
+    "phase_start_ts": "2026-05-21T17:53:31.834435+00:00",
+    "phase_end_ts": "2026-05-21T17:53:31.834443+00:00",
+    "status": "ok",
+    "duration_ms": 1,
+    "commands": []
+  },
+  {
+    "phase": "charts-data",
+    "phase_start_ts": "2026-05-21T17:53:31.834697+00:00",
+    "phase_end_ts": "2026-05-21T17:53:31.834699+00:00",
+    "status": "ok",
+    "duration_ms": 0,
+    "commands": []
+  },
+  {
+    "phase": "code-snippets",
+    "phase_start_ts": "2026-05-21T17:53:31.834892+00:00",
+    "phase_end_ts": "2026-05-21T17:53:31.834893+00:00",
+    "status": "ok",
+    "duration_ms": 0,
+    "commands": []
+  },
+  {
+    "phase": "terminal-highlights",
+    "phase_start_ts": "2026-05-21T17:53:32.718773+00:00",
+    "phase_end_ts": "2026-05-21T17:53:32.718791+00:00",
+    "status": "ok",
+    "duration_ms": 884,
+    "commands": []
+  },
+  {
+    "phase": "verdict",
+    "phase_start_ts": "2026-05-21T17:53:32.719051+00:00",
+    "phase_end_ts": "2026-05-21T17:53:32.719053+00:00",
+    "status": "ok",
+    "duration_ms": 0,
+    "commands": []
+  }
+]

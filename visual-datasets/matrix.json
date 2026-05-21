@@ -1,0 +1,63 @@
+{
+  "targets": [
+    "glibc",
+    "alpine",
+    "distroless-jemalloc"
+  ],
+  "metrics": {
+    "throughput": {
+      "unit": "req/s",
+      "lower_is_better": false,
+      "values": {
+        "glibc": 34085.8,
+        "alpine": 33557.6,
+        "distroless-jemalloc": 34653.1
+      }
+    },
+    "cold_start": {
+      "unit": "ms",
+      "lower_is_better": true,
+      "values": {
+        "glibc": 1,
+        "alpine": 1,
+        "distroless-jemalloc": 2
+      }
+    },
+    "memory_rss": {
+      "unit": "MB",
+      "lower_is_better": true,
+      "values": {
+        "glibc": 3.1,
+        "alpine": 1.9,
+        "distroless-jemalloc": 5.1
+      }
+    },
+    "image_size": {
+      "unit": "MB",
+      "lower_is_better": true,
+      "values": {
+        "glibc": 112000000,
+        "alpine": 12600000,
+        "distroless-jemalloc": 38500000
+      }
+    },
+    "binary_size": {
+      "unit": "bytes",
+      "lower_is_better": true,
+      "values": {
+        "glibc": 2692464,
+        "alpine": 2626384,
+        "distroless-jemalloc": 2955112
+      }
+    },
+    "latency_avg": {
+      "unit": "ms",
+      "lower_is_better": true,
+      "values": {
+        "glibc": 0.3,
+        "alpine": 0.3,
+        "distroless-jemalloc": 0.3
+      }
+    }
+  }
+}
